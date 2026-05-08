@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="TraerTodoNombreReporte">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="rf_fom" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreBase" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TraerTodoNombreReporteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TraerTodoNombreReporteResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TraerTodoNombreReporteLis">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="codopc" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreBase" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TraerTodoNombreReporteLisResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TraerTodoNombreReporteLisResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TraerTodoParametroReporteLis">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="codrlm" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreBase" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TraerTodoParametroReporteLisResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TraerTodoParametroReporteLisResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TraerTodoQueryReporteLis">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="querysql" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parametro" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreBase" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TraerTodoQueryReporteLisResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TraerTodoQueryReporteLisResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TraerDatosProcesosreporte">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="proceso" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="variables" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="parametros" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombreBase" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="TraerDatosProcesosreporteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TraerDatosProcesosreporteResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="TraerTodoNombreReporteSoapIn">
+    <wsdl:part name="parameters" element="tns:TraerTodoNombreReporte" />
+  </wsdl:message>
+  <wsdl:message name="TraerTodoNombreReporteSoapOut">
+    <wsdl:part name="parameters" element="tns:TraerTodoNombreReporteResponse" />
+  </wsdl:message>
+  <wsdl:message name="TraerTodoNombreReporteLisSoapIn">
+    <wsdl:part name="parameters" element="tns:TraerTodoNombreReporteLis" />
+  </wsdl:message>
+  <wsdl:message name="TraerTodoNombreReporteLisSoapOut">
+    <wsdl:part name="parameters" element="tns:TraerTodoNombreReporteLisResponse" />
+  </wsdl:message>
+  <wsdl:message name="TraerTodoParametroReporteLisSoapIn">
+    <wsdl:part name="parameters" element="tns:TraerTodoParametroReporteLis" />
+  </wsdl:message>
+  <wsdl:message name="TraerTodoParametroReporteLisSoapOut">
+    <wsdl:part name="parameters" element="tns:TraerTodoParametroReporteLisResponse" />
+  </wsdl:message>
+  <wsdl:message name="TraerTodoQueryReporteLisSoapIn">
+    <wsdl:part name="parameters" element="tns:TraerTodoQueryReporteLis" />
+  </wsdl:message>
+  <wsdl:message name="TraerTodoQueryReporteLisSoapOut">
+    <wsdl:part name="parameters" element="tns:TraerTodoQueryReporteLisResponse" />
+  </wsdl:message>
+  <wsdl:message name="TraerDatosProcesosreporteSoapIn">
+    <wsdl:part name="parameters" element="tns:TraerDatosProcesosreporte" />
+  </wsdl:message>
+  <wsdl:message name="TraerDatosProcesosreporteSoapOut">
+    <wsdl:part name="parameters" element="tns:TraerDatosProcesosreporteResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ServicioNominaReporteSoap">
+    <wsdl:operation name="TraerTodoNombreReporte">
+      <wsdl:input message="tns:TraerTodoNombreReporteSoapIn" />
+      <wsdl:output message="tns:TraerTodoNombreReporteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="TraerTodoNombreReporteLis">
+      <wsdl:input message="tns:TraerTodoNombreReporteLisSoapIn" />
+      <wsdl:output message="tns:TraerTodoNombreReporteLisSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="TraerTodoParametroReporteLis">
+      <wsdl:input message="tns:TraerTodoParametroReporteLisSoapIn" />
+      <wsdl:output message="tns:TraerTodoParametroReporteLisSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="TraerTodoQueryReporteLis">
+      <wsdl:input message="tns:TraerTodoQueryReporteLisSoapIn" />
+      <wsdl:output message="tns:TraerTodoQueryReporteLisSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="TraerDatosProcesosreporte">
+      <wsdl:input message="tns:TraerDatosProcesosreporteSoapIn" />
+      <wsdl:output message="tns:TraerDatosProcesosreporteSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ServicioNominaReporteSoap" type="tns:ServicioNominaReporteSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="TraerTodoNombreReporte">
+      <soap:operation soapAction="http://tempuri.org/TraerTodoNombreReporte" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TraerTodoNombreReporteLis">
+      <soap:operation soapAction="http://tempuri.org/TraerTodoNombreReporteLis" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TraerTodoParametroReporteLis">
+      <soap:operation soapAction="http://tempuri.org/TraerTodoParametroReporteLis" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TraerTodoQueryReporteLis">
+      <soap:operation soapAction="http://tempuri.org/TraerTodoQueryReporteLis" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TraerDatosProcesosreporte">
+      <soap:operation soapAction="http://tempuri.org/TraerDatosProcesosreporte" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServicioNominaReporteSoap12" type="tns:ServicioNominaReporteSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="TraerTodoNombreReporte">
+      <soap12:operation soapAction="http://tempuri.org/TraerTodoNombreReporte" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TraerTodoNombreReporteLis">
+      <soap12:operation soapAction="http://tempuri.org/TraerTodoNombreReporteLis" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TraerTodoParametroReporteLis">
+      <soap12:operation soapAction="http://tempuri.org/TraerTodoParametroReporteLis" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TraerTodoQueryReporteLis">
+      <soap12:operation soapAction="http://tempuri.org/TraerTodoQueryReporteLis" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TraerDatosProcesosreporte">
+      <soap12:operation soapAction="http://tempuri.org/TraerDatosProcesosreporte" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ServicioNominaReporte">
+    <wsdl:port name="ServicioNominaReporteSoap" binding="tns:ServicioNominaReporteSoap">
+      <soap:address location="http://localhost/DLServicioControlTiempos/RptNomina/ServicioNominaReporte.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServicioNominaReporteSoap12" binding="tns:ServicioNominaReporteSoap12">
+      <soap12:address location="http://localhost/DLServicioControlTiempos/RptNomina/ServicioNominaReporte.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
