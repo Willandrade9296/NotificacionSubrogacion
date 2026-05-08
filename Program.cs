@@ -573,9 +573,8 @@ namespace NotificacionFinContrato
                         ServicioNominaMantenimiento nomina = new ServicioNominaMantenimiento();
                         DataSet dtsError = nomina.IngresarErrorEmail(StrdatosA, nombreCadenaConexion);
 
-
-
                         //SI EL CORREO FUE ENVIADO REGISTRO EL HISTORIAL DE NOTIFICACION - RECORRO DE TODOS LOS QUE FUE ENVIADO:
+                        //
                         for (int i = 0; i < dtDatos.Rows.Count; i++)
                         {
                             string codTraHist = dtDatos.Rows[i]["CODTRA"].ToString();
