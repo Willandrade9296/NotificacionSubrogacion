@@ -1,9 +1,11 @@
-﻿using NotificacionFinContrato.Nomina;
-using NotificacionFinContrato.Reporte;
-using NotificacionFinContrato.Seguridad;
+﻿using NotificacionSubrogacion.Nomina;
+using NotificacionSubrogacion.Reporte;
+using NotificacionSubrogacion.Seguridad;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Net;
 using System.Net.Mail;
@@ -13,9 +15,8 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using System.Configuration;
 
-namespace NotificacionFinContrato
+namespace NotificacionSubrogacion
 {
     internal class Program
     {
@@ -23,6 +24,7 @@ namespace NotificacionFinContrato
         //static string nombreCadenaConexion = "CONSOL";
         //NEW:
         static string nombreCadenaConexion = ConfigurationManager.AppSettings["NombreConexion"];
+        static string dirDatalife = ConfigurationManager.AppSettings["RutaSistema"];
 
         String para = "";
         int puerto = 0;
@@ -35,6 +37,13 @@ namespace NotificacionFinContrato
         static ServicioMantenimientoSeguridad seguridad = new ServicioMantenimientoSeguridad();
         static ServicioNominaMantenimiento nomina = new ServicioNominaMantenimiento();
         static ServicioNominaReporte serviciorep = new ServicioNominaReporte();
+
+
+        public static class Global
+        {
+            public static string codigoCompania;
+        }
+
 
         static void Main(string[] args)
         {
@@ -52,89 +61,48 @@ namespace NotificacionFinContrato
                 string[] Strdatosf = { "*", "Inicio Notificaciones", "Inicio Notif." };
                 DataSet dtsErrorf = nomina.IngresarErrorEmail(Strdatosf, nombreCadenaConexion);
 
-
-                //**********************INICIO NOTIFICACION 1: PERIODO DE PRUEBA POR CADUCARSE************************
-                string enviarDiaFinPrueba = "N";
-                string detalleCorreoFinPerPrueba = "*";
+                #region Envio Notificacion Subrogacion
+                //**********************INICIO NOTIFICACION: SUBROGACION************************
+                string enviarNotifSubrog = "N";
+                string detalleCorreo = "*";
                 int desdeQueDiaEnviar = 0;
                 int CantidadEnviar = 0;
 
-                DataSet dtsConfigEnt = seguridad.TraerConfiguracionPorCodigo("FINDIAPRU", nombreCadenaConexion);
+                DataSet dtsConfigEnt = seguridad.TraerConfiguracionPorCodigo("PAREMAISRG", nombreCadenaConexion);
 
                 if (dtsConfigEnt.Tables[0].Rows.Count > 0)
                 {
-                    enviarDiaFinPrueba = dtsConfigEnt.Tables[0].Rows[0]["AS_CG_VALOR3"].ToString();
-                    detalleCorreoFinPerPrueba = dtsConfigEnt.Tables[0].Rows[0]["AS_CG_VALOR4"].ToString();
-                    desdeQueDiaEnviar = Convert.ToInt32(dtsConfigEnt.Tables[0].Rows[0]["AS_CG_VALOR2"]);
                     CantidadEnviar = Convert.ToInt32(dtsConfigEnt.Tables[0].Rows[0]["AS_CG_VALOR1"]);
+                    desdeQueDiaEnviar = Convert.ToInt32(dtsConfigEnt.Tables[0].Rows[0]["AS_CG_VALOR2"]);
+                    enviarNotifSubrog = dtsConfigEnt.Tables[0].Rows[0]["AS_CG_VALOR3"].ToString();
+                    detalleCorreo = dtsConfigEnt.Tables[0].Rows[0]["AS_CG_VALOR4"].ToString();
+                   
                 }
                 else
                 {
-                    string[] StrdatosV1 = { "*", "NO EXISTE CONFIGURACION", "CODIGO: FINDIAPRU" };
+                    string[] StrdatosV1 = { "*", "NO EXISTE CONFIGURACION", "CODIGO: PAREMAISRG" };
                     DataSet dtsErrorV1 = nomina.IngresarErrorEmail(StrdatosV1, nombreCadenaConexion);
                 }
 
                 //ENVIAR NOTIFICACION:
-                if (enviarDiaFinPrueba.Equals("S"))
+                if (enviarNotifSubrog.Equals("S"))
                 {
-                    string[] Strdatos3 = { "*", "Inicio Accion Periodo Prueba", "Email de fin periodo prueba" };
+                    string[] Strdatos3 = { "*", "Inicio Accion SUBROGACION", "Email de SUBROGACION" };
                     DataSet dtsError3 = nomina.IngresarErrorEmail(Strdatos3, nombreCadenaConexion);
 
-                    ejemplo.LeerAccionFinPeriodoPrueba(detalleCorreoFinPerPrueba, desdeQueDiaEnviar, CantidadEnviar);
+                    ejemplo.LeerAccion(detalleCorreo, desdeQueDiaEnviar, CantidadEnviar,"SRG");
 
-                    string[] Strdatos4 = { "*", "Fin Accion Periodo Prueba", "Email de fin periodo prueba" };
+                    string[] Strdatos4 = { "*", "Fin Accion SUBROGACION", "Email de SUBROGACION" };
                     DataSet dtsError4 = nomina.IngresarErrorEmail(Strdatos4, nombreCadenaConexion);
                 }
                 else
                 {
-                    string[] StrdatosV1 = { "*", "CORREO NO FUE ENVIADO", "EL INDICADOR ESTA APAGADO: " + enviarDiaFinPrueba };
+                    string[] StrdatosV1 = { "*", "CORREO NO FUE ENVIADO", "EL INDICADOR ESTA APAGADO: " + enviarNotifSubrog };
                     DataSet dtsErrorV1 = nomina.IngresarErrorEmail(StrdatosV1, nombreCadenaConexion);
                 }
-                //**********************FIN NOTIFICACION 1: PERIODO DE PRUEBA POR CADUCARSE************************
+                //**********************FIN NOTIFICACION : SUBROGACION************************
+                #endregion Envio Notificacion Subrogacion
 
-
-                //**********************INICIO NOTIFICACION 2: PERIODO DE CONTRATO POR CADUCARSE************************
-                string enviarFinContrato = "N";
-                string detalleCorreoFinPerContrato = "*";
-                int desdeQueDiaEnviarCon = 0;
-                int CantidadEnviarCon = 0;
-
-                DataSet dtsConfigCon = seguridad.TraerConfiguracionPorCodigo("FINPERCON", nombreCadenaConexion);
-
-                if (dtsConfigCon.Tables[0].Rows.Count > 0)
-                {
-                    enviarFinContrato = dtsConfigCon.Tables[0].Rows[0]["AS_CG_VALOR3"].ToString();
-                    detalleCorreoFinPerContrato = dtsConfigCon.Tables[0].Rows[0]["AS_CG_VALOR4"].ToString();
-                    desdeQueDiaEnviarCon = Convert.ToInt32(dtsConfigCon.Tables[0].Rows[0]["AS_CG_VALOR2"]);
-                    CantidadEnviarCon = Convert.ToInt32(dtsConfigCon.Tables[0].Rows[0]["AS_CG_VALOR1"]);
-                }
-                else
-                {
-                    string[] StrdatosCon = { "*", "NO EXISTE CONFIGURACION", "CODIGO: FINPERCON" };
-                    DataSet dtsErrorCon = nomina.IngresarErrorEmail(StrdatosCon, nombreCadenaConexion);
-                }
-
-                //ENVIAR NOTIFICACION:
-                if (enviarFinContrato.Equals("S"))
-                {
-                    string[] Strdatos3 = { "*", "Inicio Accion Periodo Contrato", "*" };
-                    DataSet dtsError3 = nomina.IngresarErrorEmail(Strdatos3, nombreCadenaConexion);
-
-                    ejemplo.LeerAccionFinPeriodoContrato(detalleCorreoFinPerContrato, desdeQueDiaEnviarCon, CantidadEnviarCon);
-
-                    string[] Strdatos4 = { "*", "Fin Accion Periodo Contrato", "*" };
-                    DataSet dtsError4 = nomina.IngresarErrorEmail(Strdatos4, nombreCadenaConexion);
-                }
-                else
-                {
-                    string[] StrdatosV1 = { "*", "CORREO NO FUE ENVIADO", "EL INDICADOR ESTA APAGADO: " + enviarFinContrato };
-                    DataSet dtsErrorV1 = nomina.IngresarErrorEmail(StrdatosV1, nombreCadenaConexion);
-                }
-                //**********************FIN NOTIFICACION 2: PERIODO DE CONTRATO POR CADUCARSE************************
-
-
-                string[] StrdatosI = { "*", "Fin Notificaciones", "Fin Notif." };
-                DataSet dtsErrorI = nomina.IngresarErrorEmail(StrdatosI, nombreCadenaConexion);
 
                 Console.WriteLine("-------- FIN -------");
             }
@@ -147,396 +115,224 @@ namespace NotificacionFinContrato
             }
         }
 
-        public static class Global
-        {
-            public static string codigoCompania;
-        }
+      
 
-        public void LeerAccionFinPeriodoContrato(string detalleCorreo, int desdeQueDiaEnviar, int cantidadEnviar)
+        
+        public void LeerAccion(string detalleCorreo, int desdeQueDiaEnviar, int cantidadEnviar, string tipo)
         {
-            ServicioMantenimientoSeguridad seguridad = new ServicioMantenimientoSeguridad();
-            DataSet dtsCompanias = seguridad.TraerTodoCompania(nombreCadenaConexion);
-
-            if (dtsCompanias.Tables[0].Rows.Count > 0)
+            try
             {
-                string compania = "";
-                string nombreCompania = "";
+                ServicioMantenimientoSeguridad seguridad = new ServicioMantenimientoSeguridad();
+                DataSet dtsCompanias = seguridad.TraerTodoCompania(nombreCadenaConexion);
 
-                foreach (DataRow row in dtsCompanias.Tables[0].Rows)
+                if (dtsCompanias.Tables[0].Rows.Count > 0)
                 {
-                    compania = row["AS_CO_CODIGO"].ToString();
-                    nombreCompania = row["AS_CO_NOMBRE"].ToString();
-                    Global.codigoCompania = compania;
+                    string compania = "";
+                    string nombreCompania = "";
 
-                    Console.WriteLine("-------- LEYENDO COMPANIA - PERIODO CONTRATO-------");
-                    Console.WriteLine(compania);
-                    string[] Strdatos = { compania, "", "Leyendo Cia" };
-                    DataSet dtsError = nomina.IngresarErrorEmail(Strdatos, nombreCadenaConexion);
+                    #region Configuración de imagenes encabezado y pie
 
-                    string NomVisTab = "VINOTFINCONT";
-                    string SqlQueryDatos = "Select * from " + NomVisTab + " WHERE DIAS_CONTRATO > 0 AND DIAS_RESTANTES_CONTRATO <= " + desdeQueDiaEnviar + " " +
-                        " AND DIAS_RESTANTES_CONTRATO > 0 AND CODCIA = '" + compania + "' ";
+                    string[] imgs = { "1","EMAFO"};
 
-                    DataSet dtsConsulta1 = serviciorep.TraerTodoQueryReporteLis(SqlQueryDatos, NomVisTab, nombreCadenaConexion);
+                    string encabezado = "";
+                    string pie = "";
+                    DataSet dtImagenes = seguridad.TraerTodoAS_DATOS1(imgs, nombreCadenaConexion);
 
-                    string Message = "";
-                    int contador = 0;
 
-                    if (dtsConsulta1.Tables[0].Rows.Count > 0)
+                    if (dtImagenes.Tables[0].Rows.Count > 0)
                     {
-                        string[] StrdatosV1 = { "*", "*", "ARMANDO CORREO PARA EL ENVIO" };
-                        DataSet dtsErrorV1 = nomina.IngresarErrorEmail(StrdatosV1, nombreCadenaConexion);
+                        string[] encabezados = dtImagenes.Tables[0].Rows[0]["AS_DT_VALOR4"].ToString().Split('/');
+                        encabezado = encabezados[encabezados.Length-1];
 
-                        //TABLA PARA GUARDAR LOS DATOS NECESARIOS PARA LUEGO INSERTAR EN LA TABLA HISTORICA DE NOTIFICACIONES
-                        DataTable dtDatosHis = new DataTable();
+                        string[] pies = dtImagenes.Tables[0].Rows[0]["AS_DT_VALOR3"].ToString().Split('/');
+                        pie = pies[pies.Length - 1];
+                    }
+                    else
+                    {
+                        encabezado = "encabezado.jpg";
+                        pie = "logo.jpg";
+                    }
 
-                        dtDatosHis.Columns.Add("CODTRA");
-                        dtDatosHis.Columns.Add("DIARES");
-                        dtDatosHis.Columns.Add("NUMENV");
+                    #endregion Configuración de imagenes encabezado y pie
 
-                        Message = Message + "<table>";
-                        Message = Message + "<tr><td width=200px height=70px><img  src=" + "cid:encabezado.jpg" + " alt=" + "encabezado" + "> </td></tr></table>";
-                        Message = Message + "<table ><tr><td colspan = 9></td></tr>";
-                        Message = Message + "<tr><td colspan = 4></td></tr>";
-                        Message = Message + "<tr><td colspan = 4> " + detalleCorreo + " </td></tr>";
-                        Message = Message + "<tr width=\"100%\" style=\"font-weight: bold;\">";
-                        Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">CÉDULA</td>";
-                        Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">COLABORADOR</td>";
-                        Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">TIPO CONTRATO</td>";
-                        Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">FECHA INGRESO</td>";
-                        Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">DÍAS DE CONTRATO</td>";
-                        Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">DÍAS RESTANTES</td></tr>";
-
-                        for (int fila = 0; fila < dtsConsulta1.Tables[0].Rows.Count; fila++)
+                    foreach (DataRow row in dtsCompanias.Tables[0].Rows)
                         {
-                            string codTra = dtsConsulta1.Tables[0].Rows[fila]["CODTRA"].ToString();
-                            string nomTra = dtsConsulta1.Tables[0].Rows[fila]["NOMTRA"].ToString();
+                            compania = row["AS_CO_CODIGO"].ToString();
+                            nombreCompania = row["AS_CO_NOMBRE"].ToString();
+                            Global.codigoCompania = compania;
 
-                            //VALIDAR VECES ENVIADAS
-                            string NomVis = "NONOTHIS";
-                            string SqlQueryDatos2 = "SELECT COUNT(*) AS TOTAL FROM " + NomVis + " WHERE CODTRA = '" + codTra + "' AND TIPNOT = 'FINCON' ";
-                            DataSet dtsConsultaH = serviciorep.TraerTodoQueryReporteLis(SqlQueryDatos2, NomVis, nombreCadenaConexion);
+                            Console.WriteLine("-------- LEYENDO COMPANIA -------COD. COMPANIA: " + compania);
 
-                            int vecesEnviadas = Convert.ToInt32(dtsConsultaH.Tables[0].Rows[0]["TOTAL"]);
+                            string[] Strdatos = { compania, "", "Leyendo Cia " + compania };
+                            DataSet dtsError = nomina.IngresarErrorEmail(Strdatos, nombreCadenaConexion);
 
-                            if (vecesEnviadas < cantidadEnviar)
+                            string NomVisTab = "VINOTSRGCONT";
+
+                            string SqlQueryDatos = $"SELECT * FROM {NomVisTab} WHERE CODCIA = '{compania}'";
+
+
+                            DataSet dtsConsulta1 = serviciorep.TraerTodoQueryReporteLis(SqlQueryDatos, NomVisTab, nombreCadenaConexion);
+
+                            string Message = "";
+                            int contador = 0;
+
+                            if (dtsConsulta1.Tables[0].Rows.Count > 0)
                             {
-                                //VALIDAR QUE SE ENVIE 1 NOTIFICACION POR DIA:
-                                string NomVisF = "NONOTHIS";
-                                string SqlQueryDatosF = "SELECT COUNT(*) AS TOTAL FROM " + NomVisF + " WHERE CODTRA = '" + codTra + "' AND TIPNOT = 'FINCON' " +
-                                    " AND CAST(FECENV AS DATE) = CAST(GETDATE() AS DATE) ";
-                                DataSet dtsConsultaF = serviciorep.TraerTodoQueryReporteLis(SqlQueryDatosF, NomVisF, nombreCadenaConexion);
+                                string[] StrdatosV1 = { "*", "*", "ARMANDO CORREO PARA EL ENVIO" };
+                                DataSet dtsErrorV1 = nomina.IngresarErrorEmail(StrdatosV1, nombreCadenaConexion);
 
-                                int enviadosHoy = Convert.ToInt32(dtsConsultaF.Tables[0].Rows[0]["TOTAL"]);
+                                Message = Message + "<table>";
+                                Message = Message + "<tr><td width=200px height=70px><img  src=" + "cid:"+ encabezado +  " alt=" + "encabezado" + "> </td></tr></table>";
+                                Message = Message + "<table ><tr><td colspan = 9></td></tr>";
+                                Message = Message + "<tr><td colspan = 4></td></tr>";
+                                Message = Message + "<tr><td colspan = 4> " + detalleCorreo + " </td></tr>";
+                                Message = Message + "<tr><td colspan = 4></td></tr>";
+                                Message = Message + "<tr><td colspan = 4> Compania: " + nombreCompania + " </td></tr>";
+                                Message = Message + "<tr width=\"100%\" style=\"font-weight: bold;\">";
+                                Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">CÉDULA</td>";
+                                Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">COLABORADOR</td>";
+                                Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">ACCIÓN</td>";
+                                Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">FECHA INI</td>";
+                                Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">FECHA FIN</td>";
+                                
+                                Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">CIA. ORIGEN</td>";
+                                Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">CIA. DESTINO</td>";
+                                Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">NOTA</td>";
+                                Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">OBSERVACIÓN</td>";
 
-                                //SI EL CONTEO ES 0 ES POR QUE AUN NO SE ENVIO UNA NOTIFICACION HOY DIA
-                                if (enviadosHoy == 0)
-                                {
-                                    //DATOS
+
+                                string reportado = "*";
+                            for (int fila = 0; fila < dtsConsulta1.Tables[0].Rows.Count; fila++)
+                            {
+                                reportado = dtsConsulta1.Tables[0].Rows[fila]["TIPPER"].ToString();
+
+                                if (reportado.Equals("*")) {
                                     string cedciu = dtsConsulta1.Tables[0].Rows[fila]["CEDCIU"].ToString();
-                                    string fechaIngreso = dtsConsulta1.Tables[0].Rows[fila]["FECING"].ToString();
-                                    string diasContrato = dtsConsulta1.Tables[0].Rows[fila]["DIAS_CONTRATO"].ToString();
-                                    string diasRestantesContrato = dtsConsulta1.Tables[0].Rows[fila]["DIAS_RESTANTES_CONTRATO"].ToString();
-                                    string tipoContrato = dtsConsulta1.Tables[0].Rows[fila]["TIPO_CONTRATO"].ToString();
-                                    DateTime fechaIngreso1 = Convert.ToDateTime(fechaIngreso);
+                                    string codtra = dtsConsulta1.Tables[0].Rows[fila]["CODTRA"].ToString();
+                                    string nomTra = dtsConsulta1.Tables[0].Rows[fila]["NOMTRA"].ToString();
+                                    string accion = dtsConsulta1.Tables[0].Rows[fila]["NOLNOV"].ToString();
+                                    string fechaAccion1 = dtsConsulta1.Tables[0].Rows[fila]["FECINV"].ToString();
+                                    string fechaAccion2 = dtsConsulta1.Tables[0].Rows[fila]["FECFIV"].ToString();
+                                    // string fechaRegistro = dtsConsulta1.Tables[0].Rows[fila]["FECREG"].ToString();
+                                    string anterior = dtsConsulta1.Tables[0].Rows[fila]["ANTERIOR"].ToString();
+                                    string actual = dtsConsulta1.Tables[0].Rows[fila]["ACTUAL"].ToString();
 
-                                    //AGREGAR:
-                                    DataRow dr = dtDatosHis.NewRow();
+                                    string Nota = dtsConsulta1.Tables[0].Rows[fila]["NOTNOV"].ToString();
+                                    string Observ = dtsConsulta1.Tables[0].Rows[fila]["OBSERV"].ToString();
 
-                                    dr["CODTRA"] = codTra;
-                                    dr["DIARES"] = diasRestantesContrato;
-                                    dr["NUMENV"] = vecesEnviadas + 1;
 
-                                    dtDatosHis.Rows.Add(dr);
+
+                                    string condicion = codtra + "'  AND FECINV = '" + DateTime.Parse(fechaAccion1).ToString("yyyy/MM/dd") + "' and codnov = '" + tipo + "' AND INDICNOV = 'A";
+                                    string[] StrReportada = { "NOTRANVD", "TIPPER", "V2", condicion, "SI", "CODTRA", "ADMIN", compania };
+
+                                    DataSet dtsReportada = nomina.actualizarCampoTabla(StrReportada, nombreCadenaConexion);
+
+
+                                  
 
                                     //LOG:
-                                    string[] Strdatos1 = { codTra, nomTra, "Leyendo Empleado" };
+                                    string[] Strdatos1 = { codtra, nomTra, "Leyendo Empleado" };
                                     DataSet dtsError1 = nomina.IngresarErrorEmail(Strdatos1, nombreCadenaConexion);
 
                                     //ARMADO DE CORREO:
                                     Message = Message + "<tr><td style=\"border: 1px solid black; padding: 8px;\">" + cedciu + "</td>";
                                     Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + nomTra + "</td>";
-                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + tipoContrato + "</td>";
-                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + fechaIngreso1.ToShortDateString() + "</td>";
-                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + diasContrato + "</td>";
-                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + diasRestantesContrato + "</td>";
+                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + accion + "</td>";
+                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + fechaAccion1 + "</td>";
+                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + fechaAccion2 + "</td>";
+
+                                    //  Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + fechaRegistro + "</td>";
+                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + anterior + "</td>";
+                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + actual + "</td>";
+                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + Nota + "</td>";
+                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + Observ + "</td>";
+
 
                                     contador = contador + 1;
+
                                 }
-                                else
-                                {
-                                    string[] StrdatosEh = { "*", "NOTIFICACION ENVIADA", " LA NOTIFICACION YA FUE ENVIADA EL DIA DE HOY DEL COLABORADOR: " + codTra + " - " + nomTra };
-                                    DataSet dtsErrorEh = nomina.IngresarErrorEmail(StrdatosEh, nombreCadenaConexion);
-                                }
+
+                                
                             }
-                            else
+
+                            //FUERA DEL FOR PARA ENVIAR EN CONJUNTO:
+                            if (contador > 0)
                             {
-                                string[] StrdatosV2 = { "*", "NOTIFICACION COMPLETA", " SE COMPLETO EL NUMERO DE VECES ENVIADOS PARA EL COLABORADOR: " + codTra + " - " + nomTra + ", CANTIDAD DE NOTIFICACIONES ENVIADAS: " + vecesEnviadas };
-                                DataSet dtsErrorV2 = nomina.IngresarErrorEmail(StrdatosV2, nombreCadenaConexion);
-                            }
-                        }
+                                Message = Message + "</table>";
+                                Message = Message + "<br><br>";
+                                Message = Message + "<table>";
+                                Message = Message + "<tr><td width=100px height=70px><img  src=" + "cid:" + pie + "  alt=" + "logo" + "> </td></tr></table>";
 
-                        //FUERA DEL FOR PARA ENVIAR EN CONJUNTO:
-                        if (contador > 0)
-                        {
-                            Message = Message + "</table>";
-                            Message = Message + "<br><br>";
-                            Message = Message + "<table>";
-                            Message = Message + "<tr><td width=100px height=70px><img  src=" + "cid:logo.jpg" + " alt=" + "logo" + "> </td></tr></table>";
+                                string emailrrhh = "*";
+                                string emailCopia = "*";
 
-                            string emailrrhh = "*";
-                            string emailCopia = "*";
+                                DataSet dtsEmail = nomina.traerConfigEmailParam("EMAIL", "RHSRG", nombreCadenaConexion);
 
-                            DataSet dtsEmail = nomina.traerConfigEmailParam("EMAIL", "RHPC", nombreCadenaConexion);
-
-                            if (dtsEmail.Tables[0].Rows.Count > 0)
-                            {
-                                //PARA CUANDO SOLO ESTA CONFIGURADO PARA SOLA COMPANIA:
-                                if (dtsEmail.Tables[0].Rows.Count == 1)
+                                if (dtsEmail.Tables[0].Rows.Count > 0)
                                 {
-                                    emailrrhh = dtsEmail.Tables[0].Rows[0]["AS_DT_VALOR3"].ToString();
-                                    emailCopia = dtsEmail.Tables[0].Rows[0]["AS_DT_VALOR6"].ToString();
-                                }
-                                else
-                                {
-                                    //PARA CUANDO ESTA CONFIGURADO PARA VARIAS COMPANIAS EN ESTE CASO SE BUSCA A QUE COMPANIA ENVIAR
-                                    string[] StrDatosCpc = { "N", "AS_DT_VALOR5", "'" + Global.codigoCompania + "'" };
-                                    DataView dtvConfig = BusquedaGeneral(dtsEmail, StrDatosCpc);
-                                    if (dtvConfig.Count > 0)
+                                    //PARA CUANDO SOLO ESTA CONFIGURADO PARA SOLA COMPANIA:
+                                    if (dtsEmail.Tables[0].Rows.Count == 1)
                                     {
-                                        emailrrhh = dtvConfig[0]["AS_DT_VALOR3"].ToString();
-                                        emailCopia = dtvConfig[0]["AS_DT_VALOR6"].ToString();
+                                        emailrrhh = dtsEmail.Tables[0].Rows[0]["AS_DT_VALOR3"].ToString();
+                                        emailCopia = dtsEmail.Tables[0].Rows[0]["AS_DT_VALOR6"].ToString();
                                     }
                                     else
                                     {
-                                        Console.WriteLine("No existe una configuración de correo para la Compania: " + Global.codigoCompania + " - " + compania + " Debe existir un registro en Datos Generales de Seguridad(AS_DATOS) con el campo AS_DT_REFERE = 'RHPC' y en el campo AS_DT_VALOR5 el codigo de la compania");
+                                        //PARA CUANDO ESTA CONFIGURADO PARA VARIAS COMPANIAS EN ESTE CASO SE BUSCA A QUE COMPANIA ENVIAR
+                                        string[] StrDatosCpc = { "N", "AS_DT_VALOR5", "'" + Global.codigoCompania + "'" };
+                                        DataView dtvConfig = BusquedaGeneral(dtsEmail, StrDatosCpc);
+                                        if (dtvConfig.Count > 0)
+                                        {
+                                            emailrrhh = dtvConfig[0]["AS_DT_VALOR3"].ToString();
+                                            emailCopia = dtvConfig[0]["AS_DT_VALOR6"].ToString();
+                                        }
+                                        else
+                                        {
+                                            Console.WriteLine("No existe una configuración de correo para la Compania: " + Global.codigoCompania + " - " + compania + " Debe existir un registro en Datos Generales de Seguridad(AS_DATOS) con el campo AS_DT_REFERE = 'RHSRG' y en el campo AS_DT_VALOR5 el codigo de la compania");
 
-                                        string[] StrdatosVc = { "*", "NO SE ENVIO EL CORREO", "No existe una configuración de correo para la Compania: " + Global.codigoCompania + " - " + compania + " Debe existir un registro en Datos Generales de Seguridad(AS_DATOS) con el campo AS_DT_REFERE = 'RHPC' y en el campo AS_DT_VALOR5 el codigo de la compania" };
-                                        DataSet dtsErrorVc = nomina.IngresarErrorEmail(StrdatosVc, nombreCadenaConexion);
+                                            string[] StrdatosVc = { "*", "NO SE ENVIO EL CORREO", "No existe una configuración de correo para la Compania: " + Global.codigoCompania + " - " + compania + " Debe existir un registro en Datos Generales de Seguridad(AS_DATOS) con el campo AS_DT_REFERE = 'RHSRG' y en el campo AS_DT_VALOR5 el codigo de la compania" };
+                                            DataSet dtsErrorVc = nomina.IngresarErrorEmail(StrdatosVc, nombreCadenaConexion);
+                                        }
                                     }
+
+                                    string[] Strdatos3 = { "*", "CORREO A ENVIAR", "CORREO: " + emailrrhh + ", NUMERO DE COLABORADORES: " + contador.ToString() };
+                                    DataSet dtsError3 = nomina.IngresarErrorEmail(Strdatos3, nombreCadenaConexion);
+
+                                    enviarEmailGeneral(emailrrhh, compania, Message, "TITEMASRG", "EMAFO", "SRG", emailCopia, encabezado, pie);
                                 }
-
-                                string[] Strdatos3 = { "*", "CORREO A ENVIAR", "CORREO: " + emailrrhh + ", NUMERO DE COLABORADORES: " + contador.ToString() };
-                                DataSet dtsError3 = nomina.IngresarErrorEmail(Strdatos3, nombreCadenaConexion);
-
-                                enviarEmailGeneral(emailrrhh, compania, Message, "TITEMAFPC", "EMAPC", dtDatosHis, "FINCON", emailCopia);
+                                else
+                                {
+                                    string[] StrdatosV4 = { "*", "CORREO NO FUE ENVIADO", "NO EXISTE EL REGISTRO DE DEFINICION DE CORREO, REFERENCIA: RHSRG" };
+                                    DataSet dtsErrorV4 = nomina.IngresarErrorEmail(StrdatosV4, nombreCadenaConexion);
+                                }
                             }
+
+
+                        }
                             else
                             {
-                                string[] StrdatosV4 = { "*", "CORREO NO FUE ENVIADO", "NO EXISTE EL REGISTRO DE DEFINICION DE CORREO, REFERENCIA: RHPC" };
-                                DataSet dtsErrorV4 = nomina.IngresarErrorEmail(StrdatosV4, nombreCadenaConexion);
+                                string[] StrdatosV1 = { "*", "CORREO NO FUE ENVIADO", "NO EXISTEN COLABORADORES CON ACCIÓN DE SUBROGACIÓN PARA LA COMPANIA: " + nombreCompania };
+                                DataSet dtsErrorV1 = nomina.IngresarErrorEmail(StrdatosV1, nombreCadenaConexion);
                             }
                         }
-                    }
-                    else
-                    {
-                        string[] StrdatosV1 = { "*", "CORREO NO FUE ENVIADO", "NO EXISTEN COLABORADORES CON DIAS PROXIMOS A CADUCAR EL PERIODO DE CONTRATO PARA LA COMPANIA: " + nombreCompania };
-                        DataSet dtsErrorV1 = nomina.IngresarErrorEmail(StrdatosV1, nombreCadenaConexion);
-                    }
                 }
-            }
-            else
-            {
-                string[] StrdatosV1 = { "*", "CORREO NO FUE ENVIADO", "NO EXISTEN COMPANIAS" };
-                DataSet dtsErrorV1 = nomina.IngresarErrorEmail(StrdatosV1, nombreCadenaConexion);
-
-                Console.WriteLine("-------- NO EXISTEN COMPANIAS, EN LA CADENA DE CONEXION  -------" + nombreCadenaConexion);
-            }
-        }
-
-        public void LeerAccionFinPeriodoPrueba(string detalleCorreo, int desdeQueDiaEnviar, int cantidadEnviar)
-        {
-            ServicioMantenimientoSeguridad seguridad = new ServicioMantenimientoSeguridad();
-            DataSet dtsCompanias = seguridad.TraerTodoCompania(nombreCadenaConexion);
-
-            if (dtsCompanias.Tables[0].Rows.Count > 0)
-            {
-                string compania = "";
-                string nombreCompania = "";
-
-                foreach (DataRow row in dtsCompanias.Tables[0].Rows)
+                else
                 {
-                    compania = row["AS_CO_CODIGO"].ToString();
-                    nombreCompania = row["AS_CO_NOMBRE"].ToString();
-                    Global.codigoCompania = compania;
+                    string[] StrdatosV1 = { "*", "CORREO NO FUE ENVIADO", "NO EXISTEN COMPANIAS" };
+                    DataSet dtsErrorV1 = nomina.IngresarErrorEmail(StrdatosV1, nombreCadenaConexion);
 
-                    Console.WriteLine("-------- LEYENDO COMPANIA - PERIODO PRUEBA -------");
-                    Console.WriteLine(compania);
-                    string[] Strdatos = { compania, "", "Leyendo Cia" };
-                    DataSet dtsError = nomina.IngresarErrorEmail(Strdatos, nombreCadenaConexion);
-
-                    string NomVisTab = "VINOTFINCONT";
-                    string SqlQueryDatos = "Select * from " + NomVisTab + " WHERE DIAS_PRUEBA > 0 AND DIAS_RESTANTES_PRUEBA <= " + desdeQueDiaEnviar + " " +
-                        " AND DIAS_RESTANTES_PRUEBA > 0 AND CODCIA = '" + compania + "' ";
-
-                    DataSet dtsConsulta1 = serviciorep.TraerTodoQueryReporteLis(SqlQueryDatos, NomVisTab, nombreCadenaConexion);
-
-                    string Message = "";
-                    int contador = 0;
-
-                    if (dtsConsulta1.Tables[0].Rows.Count > 0)
-                    {
-                        string[] StrdatosV1 = { "*", "*", "ARMANDO CORREO PARA EL ENVIO" };
-                        DataSet dtsErrorV1 = nomina.IngresarErrorEmail(StrdatosV1, nombreCadenaConexion);
-
-                        //TABLA PARA GUARDAR LOS DATOS NECESARIOS PARA LUEGO INSERTAR EN LA TABLA HISTORICA DE NOTIFICACIONES
-                        DataTable dtDatosHis = new DataTable();
-
-                        dtDatosHis.Columns.Add("CODTRA");
-                        dtDatosHis.Columns.Add("DIARES");
-                        dtDatosHis.Columns.Add("NUMENV");
-
-                        Message = Message + "<table>";
-                        Message = Message + "<tr><td width=200px height=70px><img  src=" + "cid:encabezado.jpg" + " alt=" + "encabezado" + "> </td></tr></table>";
-                        Message = Message + "<table ><tr><td colspan = 9></td></tr>";
-                        Message = Message + "<tr><td colspan = 4></td></tr>";
-                        Message = Message + "<tr><td colspan = 4> " + detalleCorreo + " </td></tr>";
-                        Message = Message + "<tr width=\"100%\" style=\"font-weight: bold;\">";
-                        Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">CÉDULA</td>";
-                        Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">COLABORADOR</td>";
-                        Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">TIPO CONTRATO</td>";
-                        Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">FECHA INGRESO</td>";
-                        Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">DÍAS DE PRUEBA</td>";
-                        Message = Message + "<td  style=\"border: 1px solid black; padding: 8px;\">DÍAS RESTANTES</td></tr>";
-
-                        for (int fila = 0; fila < dtsConsulta1.Tables[0].Rows.Count; fila++)
-                        {
-                            string codTra = dtsConsulta1.Tables[0].Rows[fila]["CODTRA"].ToString();
-                            string nomTra = dtsConsulta1.Tables[0].Rows[fila]["NOMTRA"].ToString();
-
-                            //VALIDAR VECES ENVIADAS
-                            string NomVis = "NONOTHIS";
-                            string SqlQueryDatos2 = "SELECT COUNT(*) AS TOTAL FROM " + NomVis + " WHERE CODTRA = '" + codTra + "' AND TIPNOT = 'FINPRU' ";
-                            DataSet dtsConsultaH = serviciorep.TraerTodoQueryReporteLis(SqlQueryDatos2, NomVis, nombreCadenaConexion);
-
-                            int vecesEnviadas = Convert.ToInt32(dtsConsultaH.Tables[0].Rows[0]["TOTAL"]);
-
-                            if (vecesEnviadas < cantidadEnviar)
-                            {
-                                //VALIDAR QUE SE ENVIE 1 NOTIFICACION POR DIA:
-                                string NomVisF = "NONOTHIS";
-                                string SqlQueryDatosF = "SELECT COUNT(*) AS TOTAL FROM " + NomVisF + " WHERE CODTRA = '" + codTra + "' AND TIPNOT = 'FINPRU' " +
-                                    " AND CAST(FECENV AS DATE) = CAST(GETDATE() AS DATE) ";
-                                DataSet dtsConsultaF = serviciorep.TraerTodoQueryReporteLis(SqlQueryDatosF, NomVisF, nombreCadenaConexion);
-
-                                int enviadosHoy = Convert.ToInt32(dtsConsultaF.Tables[0].Rows[0]["TOTAL"]);
-
-                                //SI EL CONTEO ES 0 ES POR QUE AUN NO SE ENVIO UNA NOTIFICACION HOY DIA
-                                if (enviadosHoy == 0)
-                                {
-                                    //DATOS
-                                    string cedciu = dtsConsulta1.Tables[0].Rows[fila]["CEDCIU"].ToString();
-                                    string fechaIngreso = dtsConsulta1.Tables[0].Rows[fila]["FECING"].ToString();
-                                    string diasPrueba = dtsConsulta1.Tables[0].Rows[fila]["DIAS_PRUEBA"].ToString();
-                                    string diasRestantesReales = dtsConsulta1.Tables[0].Rows[fila]["DIAS_RESTANTES_PRUEBA"].ToString();
-                                    string tipoContrato = dtsConsulta1.Tables[0].Rows[fila]["TIPO_CONTRATO"].ToString();
-                                    DateTime fechaIngreso1 = Convert.ToDateTime(fechaIngreso);
-
-                                    //AGREGAR:
-                                    DataRow dr = dtDatosHis.NewRow();
-
-                                    dr["CODTRA"] = codTra;
-                                    dr["DIARES"] = diasRestantesReales;
-                                    dr["NUMENV"] = vecesEnviadas + 1;
-
-                                    dtDatosHis.Rows.Add(dr);
-
-                                    //LOG:
-                                    string[] Strdatos1 = { codTra, nomTra, "Leyendo Empleado" };
-                                    DataSet dtsError1 = nomina.IngresarErrorEmail(Strdatos1, nombreCadenaConexion);
-
-                                    //ARMADO DE CORREO:
-                                    Message = Message + "<tr><td style=\"border: 1px solid black; padding: 8px;\">" + cedciu + "</td>";
-                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + nomTra + "</td>";
-                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + tipoContrato + "</td>";
-                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + fechaIngreso1.ToShortDateString() + "</td>";
-                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + diasPrueba + "</td>";
-                                    Message = Message + "<td style=\"border: 1px solid black; padding: 8px;\">" + diasRestantesReales + "</td>";
-
-                                    contador = contador + 1;
-                                }
-                                else
-                                {
-                                    string[] StrdatosEh = { "*", "NOTIFICACION ENVIADA", " LA NOTIFICACION YA FUE ENVIADA EL DIA DE HOY DEL COLABORADOR: " + codTra + " - " + nomTra };
-                                    DataSet dtsErrorEh = nomina.IngresarErrorEmail(StrdatosEh, nombreCadenaConexion);
-                                }
-                            }
-                            else
-                            {
-                                string[] StrdatosV2 = { "*", "NOTIFICACION COMPLETA", " SE COMPLETO EL NUMERO DE VECES ENVIADOS PARA EL COLABORADOR: " + codTra + " - " + nomTra + ", CANTIDAD DE NOTIFICACIONES ENVIADAS: " + vecesEnviadas };
-                                DataSet dtsErrorV2 = nomina.IngresarErrorEmail(StrdatosV2, nombreCadenaConexion);
-                            }
-                        }
-
-                        //FUERA DEL FOR PARA ENVIAR EN CONJUNTO:
-                        if (contador > 0)
-                        {
-                            Message = Message + "</table>";
-                            Message = Message + "<br><br>";
-                            Message = Message + "<table>";
-                            Message = Message + "<tr><td width=100px height=70px><img  src=" + "cid:logo.jpg" + " alt=" + "logo" + "> </td></tr></table>";
-
-                            string emailrrhh = "*";
-                            string emailCopia = "*";
-
-                            DataSet dtsEmail = nomina.traerConfigEmailParam("EMAIL", "RHCO", nombreCadenaConexion);
-                            
-                            if (dtsEmail.Tables[0].Rows.Count > 0)
-                            {
-                                //PARA CUANDO SOLO ESTA CONFIGURADO PARA SOLA COMPANIA:
-                                if (dtsEmail.Tables[0].Rows.Count == 1)
-                                {
-                                    emailrrhh = dtsEmail.Tables[0].Rows[0]["AS_DT_VALOR3"].ToString();
-                                    emailCopia = dtsEmail.Tables[0].Rows[0]["AS_DT_VALOR6"].ToString();
-                                }
-                                else
-                                {
-                                    //PARA CUANDO ESTA CONFIGURADO PARA VARIAS COMPANIAS EN ESTE CASO SE BUSCA A QUE COMPANIA ENVIAR
-                                    string[] StrDatosCpc = { "N", "AS_DT_VALOR5", "'" + Global.codigoCompania + "'" };
-                                    DataView dtvConfig = BusquedaGeneral(dtsEmail, StrDatosCpc);
-                                    if (dtvConfig.Count > 0)
-                                    {
-                                        emailrrhh = dtvConfig[0]["AS_DT_VALOR3"].ToString();
-                                        emailCopia = dtvConfig[0]["AS_DT_VALOR6"].ToString();
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("No existe una configuración de correo para la Compania: " + Global.codigoCompania + " - " + compania + " Debe existir un registro en Datos Generales de Seguridad(AS_DATOS) con el campo AS_DT_REFERE = 'RHCO' y en el campo AS_DT_VALOR5 el codigo de la compania");
-
-                                        string[] StrdatosVc = { "*", "NO SE ENVIO EL CORREO", "No existe una configuración de correo para la Compania: " + Global.codigoCompania + " - " + compania + " Debe existir un registro en Datos Generales de Seguridad(AS_DATOS) con el campo AS_DT_REFERE = 'RHCO' y en el campo AS_DT_VALOR5 el codigo de la compania" };
-                                        DataSet dtsErrorVc = nomina.IngresarErrorEmail(StrdatosVc, nombreCadenaConexion);
-                                    }
-                                }
-
-                                string[] Strdatos3 = { "*", "CORREO A ENVIAR", "CORREO: " + emailrrhh + ", NUMERO DE COLABORADORES: " + contador.ToString() };
-                                DataSet dtsError3 = nomina.IngresarErrorEmail(Strdatos3, nombreCadenaConexion);
-
-                                enviarEmailGeneral(emailrrhh, compania, Message, "TITEMAFPP", "EMAFP", dtDatosHis, "FINPRU", emailCopia);
-                            }
-                            else
-                            {
-                                string[] StrdatosV4 = { "*", "CORREO NO FUE ENVIADO", "NO EXISTE EL REGISTRO DE DEFINICION DE CORREO, REFERENCIA: RHCO" };
-                                DataSet dtsErrorV4 = nomina.IngresarErrorEmail(StrdatosV4, nombreCadenaConexion);
-                            }
-                        }
-                    }
-                    else
-                    {
-                        string[] StrdatosV1 = { "*", "CORREO NO FUE ENVIADO", "NO EXISTEN COLABORADORES CON DIAS PROXIMOS A CADUCAR EL PERIODO DE PRUEBA PARA LA COMPANIA: " + nombreCompania };
-                        DataSet dtsErrorV1 = nomina.IngresarErrorEmail(StrdatosV1, nombreCadenaConexion);
-                    }
+                    Console.WriteLine("-------- NO EXISTEN COMPANIAS, EN LA CADENA DE CONEXION  -------" + nombreCadenaConexion);
                 }
             }
-            else
+            catch (Exception ex)
             {
-                string[] StrdatosV1 = { "*", "CORREO NO FUE ENVIADO", "NO EXISTEN COMPANIAS" };
-                DataSet dtsErrorV1 = nomina.IngresarErrorEmail(StrdatosV1, nombreCadenaConexion);
-
-                Console.WriteLine("-------- NO EXISTEN COMPANIAS, EN LA CADENA DE CONEXION  -------" + nombreCadenaConexion);
+                string[] StrdatosD = { "*", "ERROR ENVIO CORREO LEER ACCIÓN", "DETALLE: " + ex };
+                DataSet dtsError = nomina.IngresarErrorEmail(StrdatosD, nombreCadenaConexion);
             }
         }
 
-        public void enviarEmailGeneral(string email, string codcia, string mensaje, string codAsunto, string codRuta, DataTable dtDatos, string tipNot, string emailCopia)
+        #region Configuracion para envio de email
+        public void enviarEmailGeneral(string email, string codcia, string mensaje, string codAsunto, string codRuta, string tipNot, string emailCopia,string encabezado, string pie)
         {
             try
             {
@@ -553,15 +349,16 @@ namespace NotificacionFinContrato
                     Message = mensaje;
 
                     //TITULO DEL EMAIL
-                    String subject = "Notificación de Conclusión de Periodo.";
+                    String subject = "NOTIFICACIÓN DE SUBROGACIONES";
 
                     DataSet dsSubject = seguridad.TraerConfiguracionPorCodigo(codAsunto, nombreCadenaConexion);
                     if (dsSubject.Tables[0].Rows.Count > 0)
                     {
                         subject = (string)dsSubject.Tables[0].Rows[0]["AS_CG_VALOR3"];
                     }
+                    
 
-                    string result = enviarCorreoGeneral(usuario, empleado, subject, Message, usuario, password, servidor, puerto, copia, "*", "*", "*", codcia, codRuta);
+                        string result = enviarCorreoGeneral(usuario, empleado, subject, Message, usuario, password, servidor, puerto, copia, "*", "*", "*", codcia, codRuta,encabezado,pie);
 
                     string respuesta = "";
 
@@ -573,19 +370,6 @@ namespace NotificacionFinContrato
                         ServicioNominaMantenimiento nomina = new ServicioNominaMantenimiento();
                         DataSet dtsError = nomina.IngresarErrorEmail(StrdatosA, nombreCadenaConexion);
 
-                        //SI EL CORREO FUE ENVIADO REGISTRO EL HISTORIAL DE NOTIFICACION - RECORRO DE TODOS LOS QUE FUE ENVIADO:
-                        //
-                        for (int i = 0; i < dtDatos.Rows.Count; i++)
-                        {
-                            string codTraHist = dtDatos.Rows[i]["CODTRA"].ToString();
-                            string diaResHist = dtDatos.Rows[i]["DIARES"].ToString();
-                            string numEnvHist = dtDatos.Rows[i]["NUMENV"].ToString();
-                            //
-                            string NomTbl = "NONOTHIS";
-                            string sqlInsert = "INSERT INTO " + NomTbl + "(CODTRA,TIPNOT,FECENV,DIARES,NUMENV,ESTADO,AS_USUARIO,AS_FECHA) " +
-                                " VALUES('" + codTraHist + "','" + tipNot + "',GETDATE()," + diaResHist + "," + numEnvHist + ",'S','ADMIN',GETDATE()) ";
-                            DataSet dtsConsultaF = serviciorep.TraerTodoQueryReporteLis(sqlInsert, NomTbl, nombreCadenaConexion);
-                        }
                     }
                     else
                     {
@@ -611,7 +395,7 @@ namespace NotificacionFinContrato
         }
 
         public string enviarCorreoGeneral(string de, string Para, string asunto, string mensaje, string user, string password, string servidor, int puerto, string empleado,
-            string jefe, string rrhh, string ccfo, string codcia, string codRuta)
+            string jefe, string rrhh, string ccfo, string codcia, string codRuta,string encabezado, string pie)
         {
             try
             {
@@ -629,6 +413,9 @@ namespace NotificacionFinContrato
                 To = Para;
                 Message = mensaje;
                 Subject = asunto;
+
+                string[] StrdatosE2 = { "*", "INICIO FUNCION", "" };
+                DataSet dtsErrorE2 = nomina.IngresarErrorEmail(StrdatosE2, nombreCadenaConexion);
 
                 //Establesco El Email
                 Email = new System.Net.Mail.MailMessage(From, To, Subject, Message);
@@ -651,17 +438,29 @@ namespace NotificacionFinContrato
                 Email.IsBodyHtml = true;
 
 
-                DataSet dtsFotos = seguridad.traerAsDatosCodigoUbicacion(codRuta, "1", nombreCadenaConexion);
-                if (dtsFotos.Tables[0].Rows.Count > 0)
-                {
-                    Email.Headers.Add("X-Deliverator", "Terminator");
+             
 
-                    string foto1 = dtsFotos.Tables[0].Rows[0]["AS_DT_VALOR3"].ToString();
-                    string foto2 = dtsFotos.Tables[0].Rows[0]["AS_DT_VALOR4"].ToString();
-                    string foto3 = dtsFotos.Tables[0].Rows[0]["AS_DT_VALOR5"].ToString();
-                    string foto4 = dtsFotos.Tables[0].Rows[0]["AS_DT_VALOR6"].ToString();
 
-                    if (!foto1.Equals(""))
+
+                /* DataSet dtsFotos = seguridad.traerAsDatosCodigoUbicacion(codRuta, "1", nombreCadenaConexion);
+                 if (dtsFotos.Tables[0].Rows.Count > 0)
+                 { */
+                Email.Headers.Add("X-Deliverator", "Terminator");
+
+                /*  string foto1 = dtsFotos.Tables[0].Rows[0]["AS_DT_VALOR3"].ToString();
+                  string foto2 = dtsFotos.Tables[0].Rows[0]["AS_DT_VALOR4"].ToString();
+                  string foto3 = dtsFotos.Tables[0].Rows[0]["AS_DT_VALOR5"].ToString();
+                  string foto4 = dtsFotos.Tables[0].Rows[0]["AS_DT_VALOR6"].ToString();  */
+
+                string foto1 = dirDatalife+encabezado;
+                string foto2 = dirDatalife+pie;
+                string foto3 = "";
+                string foto4 = "";
+
+                string[] StrdatosE = { "*", "imagen", foto1 };
+                DataSet dtsErrorE = nomina.IngresarErrorEmail(StrdatosE, nombreCadenaConexion);
+
+                if (!foto1.Equals(""))
                     {
                         string archivo1 = foto1;
                         Attachment attachFile1 = new Attachment(archivo1);
@@ -686,7 +485,8 @@ namespace NotificacionFinContrato
                         Email.Attachments.Add(attachFile4);
                     }
 
-                }
+                //}
+              
 
                 System.Net.Mail.SmtpClient smtpMail = new System.Net.Mail.SmtpClient(servidor);
 
@@ -756,10 +556,15 @@ namespace NotificacionFinContrato
             }
             catch (Exception ex)
             {
+                string[] StrdatosE = { "*", "ERROR ENVIO1", ex.Message.ToString() };
+                DataSet dtsErrorE = nomina.IngresarErrorEmail(StrdatosE, nombreCadenaConexion);
                 return ex.Message.ToString();
             }
         }
 
+        #endregion Configuracion para envio de email
+
+        #region Validaciones Envio Email
         public Boolean email_bien_escrito(String email)
         {
             try
@@ -799,6 +604,7 @@ namespace NotificacionFinContrato
             {
                 ServicioNominaMantenimiento nomina = new ServicioNominaMantenimiento();
                 DataSet dtsConfigEmail = nomina.traerConfigEmail(nombreCadenaConexion);
+
                 if (dtsConfigEmail.Tables[0].Rows.Count > 0)
                 {
                     try
@@ -845,7 +651,20 @@ namespace NotificacionFinContrato
                         {
                             if (dtsMD5.Tables[0].Rows[0]["AS_CG_VALOR3"].ToString().Equals("S"))
                             {
-                                password = this.decrypt(dtsMD5.Tables[0].Rows[0]["AS_CG_VALOR4"].ToString(), dtsConfigEmail.Tables[0].Rows[0]["AS_DT_VALOR4"].ToString());
+
+                                /* string[] StrdatosE = { "*", "ERROR1", "DETALLE DEL ERROR: " + dtsMD5.Tables[0].Rows[0]["AS_CG_VALOR4"].ToString() + " " + dtsConfigEmail.Tables[0].Rows[0]["AS_DT_VALOR4"].ToString() };
+                                 DataSet dtsErrorE = nomina.IngresarErrorEmail(StrdatosE, nombreCadenaConexion);
+                                */
+                                if (EsBase64(dtsConfigEmail.Tables[0].Rows[0]["AS_DT_VALOR4"].ToString()))
+                                {
+                                    password = this.decrypt(dtsMD5.Tables[0].Rows[0]["AS_CG_VALOR4"].ToString(), dtsConfigEmail.Tables[0].Rows[0]["AS_DT_VALOR4"].ToString());
+                                }
+                                else
+                                {
+                                    password = dtsConfigEmail.Tables[0].Rows[0]["AS_DT_VALOR4"].ToString();
+                                }
+                               /* string[] StrdatosE1 = { "*", "ERROR2", "DETALLE DEL ERROR: "  };
+                                DataSet dtsErrorE1 = nomina.IngresarErrorEmail(StrdatosE1, nombreCadenaConexion); */
                             }
                             else
                             {
@@ -859,8 +678,9 @@ namespace NotificacionFinContrato
                     }
                     catch (Exception ex)
                     {
-                        Console.WriteLine("Error al leer la configuración de envió del email2" + ex.Message.ToString());
-                        string[] StrdatosE = { "*", "ERROR", "DETALLE DEL ERROR: " + ex };
+                        Console.WriteLine("Error al leer la configuración de envió del email en MD5" + ex.Message.ToString());
+                        string[] StrdatosE = { "*", "ERROR", "DETALLE DEL ERROR: Error al leer la configuración de envió del email en MD5" + ex };
+
                         DataSet dtsErrorE = nomina.IngresarErrorEmail(StrdatosE, nombreCadenaConexion);
                     }
                 }
@@ -873,6 +693,24 @@ namespace NotificacionFinContrato
             }
         }
 
+
+        public static bool EsBase64(string texto)
+        {
+            if (string.IsNullOrWhiteSpace(texto))
+                return false;
+
+            texto = texto.Trim();
+
+            try
+            {
+                Convert.FromBase64String(texto);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
         private string decrypt(string simm, string palabra)
         {
             string hash = "datalife";
@@ -916,5 +754,7 @@ namespace NotificacionFinContrato
             return dtResultado;
         }
 
+
+        #endregion Validaciones Envio Email
     }
 }

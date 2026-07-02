@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace NotificacionFinContrato.Properties {
+namespace NotificacionSubrogacion.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
@@ -28,9 +28,9 @@ namespace NotificacionFinContrato.Properties {
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
         [global::System.Configuration.DefaultSettingValueAttribute("http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.as" +
             "mx")]
-        public string NotificacionFinContrato_Seguridad_ServicioMantenimientoSeguridad {
+        public string NotificacionSubrogacion_Seguridad_ServicioMantenimientoSeguridad {
             get {
-                return ((string)(this["NotificacionFinContrato_Seguridad_ServicioMantenimientoSeguridad"]));
+                return ((string)(this["NotificacionSubrogacion_Seguridad_ServicioMantenimientoSeguridad"]));
             }
         }
         
@@ -38,9 +38,9 @@ namespace NotificacionFinContrato.Properties {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
         [global::System.Configuration.DefaultSettingValueAttribute("http://localhost/DLServicioNomina/Nomina/ServicioNominaMantenimiento.asmx")]
-        public string NotificacionFinContrato_Nomina_ServicioNominaMantenimiento {
+        public string NotificacionSubrogacion_Nomina_ServicioNominaMantenimiento {
             get {
-                return ((string)(this["NotificacionFinContrato_Nomina_ServicioNominaMantenimiento"]));
+                return ((string)(this["NotificacionSubrogacion_Nomina_ServicioNominaMantenimiento"]));
             }
         }
         
@@ -48,9 +48,9 @@ namespace NotificacionFinContrato.Properties {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
         [global::System.Configuration.DefaultSettingValueAttribute("http://localhost/DLServicioControlTiempos/RptNomina/ServicioNominaReporte.asmx")]
-        public string NotificacionFinContrato_Reporte_ServicioNominaReporte {
+        public string NotificacionSubrogacion_Reporte_ServicioNominaReporte {
             get {
-                return ((string)(this["NotificacionFinContrato_Reporte_ServicioNominaReporte"]));
+                return ((string)(this["NotificacionSubrogacion_Reporte_ServicioNominaReporte"]));
             }
         }
     }

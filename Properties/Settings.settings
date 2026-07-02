@@ -2,13 +2,13 @@
 <SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="NotificacionFinContrato.Properties" GeneratedClassName="Settings">
   <Profiles />
   <Settings>
-    <Setting Name="NotificacionFinContrato_Seguridad_ServicioMantenimientoSeguridad" Type="(Web Service URL)" Scope="Application">
+    <Setting Name="NotificacionSubrogacion_Seguridad_ServicioMantenimientoSeguridad" Type="(Web Service URL)" Scope="Application">
       <Value Profile="(Default)">http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx</Value>
     </Setting>
-    <Setting Name="NotificacionFinContrato_Nomina_ServicioNominaMantenimiento" Type="(Web Service URL)" Scope="Application">
+    <Setting Name="NotificacionSubrogacion_Nomina_ServicioNominaMantenimiento" Type="(Web Service URL)" Scope="Application">
       <Value Profile="(Default)">http://localhost/DLServicioNomina/Nomina/ServicioNominaMantenimiento.asmx</Value>
     </Setting>
-    <Setting Name="NotificacionFinContrato_Reporte_ServicioNominaReporte" Type="(Web Service URL)" Scope="Application">
+    <Setting Name="NotificacionSubrogacion_Reporte_ServicioNominaReporte" Type="(Web Service URL)" Scope="Application">
       <Value Profile="(Default)">http://localhost/DLServicioControlTiempos/RptNomina/ServicioNominaReporte.asmx</Value>
     </Setting>
   </Settings>

@@ -15,19 +15,19 @@
       <s:import namespace="http://tempuri.org/OpcionesDST.xsd" />
       <s:import namespace="http://tempuri.org/UsuariosRRHHDST.xsd" />
       <s:import namespace="http://tempuri.org/ModulosDST.xsd" />
+      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=GruposDST" namespace="http://tempuri.org/GruposDST.xsd" />
       <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=DatosDepartamentoDTS" namespace="http://tempuri.org/DatosDepartamentoDTS.xsd" />
-      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=MenusDST" namespace="http://tempuri.org/MenusDST.xsd" />
-      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=EstablecimientosDTS" namespace="http://tempuri.org/EstablecimientosDTS.xsd" />
-      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=NominasDST" namespace="http://tempuri.org/NominasDST.xsd" />
       <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=UsuariosRRHHDST" namespace="http://tempuri.org/UsuariosRRHHDST.xsd" />
       <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=DatosAreaDTS" namespace="http://tempuri.org/DatosAreaDTS.xsd" />
-      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=GruposDST" namespace="http://tempuri.org/GruposDST.xsd" />
-      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=DatosOficinaDTS" namespace="http://tempuri.org/DatosOficinaDTS.xsd" />
-      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=EtiquetasDST" namespace="http://tempuri.org/EtiquetasDST.xsd" />
-      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=ProfesionesDTS" namespace="http://tempuri.org/ProfesionesDTS.xsd" />
       <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=DatosRegionDTS" namespace="http://tempuri.org/DatosRegionDTS.xsd" />
-      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=OpcionesDST" namespace="http://tempuri.org/OpcionesDST.xsd" />
       <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=ModulosDST" namespace="http://tempuri.org/ModulosDST.xsd" />
+      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=MenusDST" namespace="http://tempuri.org/MenusDST.xsd" />
+      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=EtiquetasDST" namespace="http://tempuri.org/EtiquetasDST.xsd" />
+      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=EstablecimientosDTS" namespace="http://tempuri.org/EstablecimientosDTS.xsd" />
+      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=NominasDST" namespace="http://tempuri.org/NominasDST.xsd" />
+      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=ProfesionesDTS" namespace="http://tempuri.org/ProfesionesDTS.xsd" />
+      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=DatosOficinaDTS" namespace="http://tempuri.org/DatosOficinaDTS.xsd" />
+      <s:import schemaLocation="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=OpcionesDST" namespace="http://tempuri.org/OpcionesDST.xsd" />
       <s:element name="TraerTodoAS_DATOS">
         <s:complexType>
           <s:sequence>

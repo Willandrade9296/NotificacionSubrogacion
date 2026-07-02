@@ -1,7 +1,0 @@
-C:\Datalife2023\NotificacionFinContrato\bin\Debug\NotificacionFinContrato.exe.config
-C:\Datalife2023\NotificacionFinContrato\bin\Debug\NotificacionFinContrato.exe
-C:\Datalife2023\NotificacionFinContrato\bin\Debug\NotificacionFinContrato.pdb
-C:\Datalife2023\NotificacionFinContrato\obj\Debug\NotificacionFinContrato.csproj.AssemblyReference.cache
-C:\Datalife2023\NotificacionFinContrato\obj\Debug\NotificacionFinContrato.csproj.CoreCompileInputs.cache
-C:\Datalife2023\NotificacionFinContrato\obj\Debug\NotificacionFinContrato.exe
-C:\Datalife2023\NotificacionFinContrato\obj\Debug\NotificacionFinContrato.pdb

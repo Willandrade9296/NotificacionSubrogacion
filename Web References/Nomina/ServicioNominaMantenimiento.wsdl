@@ -737,50 +737,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="grabarCabeceraAuditoriaEmail">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="StrFiltrp" type="tns:ArrayOfString" />
-            <s:element minOccurs="0" maxOccurs="1" name="nombreBase" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="grabarCabeceraAuditoriaEmailResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="grabarCabeceraAuditoriaEmailResult">
-              <s:complexType>
-                <s:sequence>
-                  <s:element ref="s:schema" />
-                  <s:any />
-                </s:sequence>
-              </s:complexType>
-            </s:element>
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="grabarDetalleAuditoriaEmail">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="StrFiltrp" type="tns:ArrayOfString" />
-            <s:element minOccurs="0" maxOccurs="1" name="nombreBase" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="grabarDetalleAuditoriaEmailResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="grabarDetalleAuditoriaEmailResult">
-              <s:complexType>
-                <s:sequence>
-                  <s:element ref="s:schema" />
-                  <s:any />
-                </s:sequence>
-              </s:complexType>
-            </s:element>
-          </s:sequence>
-        </s:complexType>
-      </s:element>
       <s:element name="IngresarDatosNotranvdPazySalvo">
         <s:complexType>
           <s:sequence>
@@ -15284,18 +15240,6 @@
   <wsdl:message name="TraerTodoVistaVisprinpryactBusquedaSoapOut">
     <wsdl:part name="parameters" element="tns:TraerTodoVistaVisprinpryactBusquedaResponse" />
   </wsdl:message>
-  <wsdl:message name="grabarCabeceraAuditoriaEmailSoapIn">
-    <wsdl:part name="parameters" element="tns:grabarCabeceraAuditoriaEmail" />
-  </wsdl:message>
-  <wsdl:message name="grabarCabeceraAuditoriaEmailSoapOut">
-    <wsdl:part name="parameters" element="tns:grabarCabeceraAuditoriaEmailResponse" />
-  </wsdl:message>
-  <wsdl:message name="grabarDetalleAuditoriaEmailSoapIn">
-    <wsdl:part name="parameters" element="tns:grabarDetalleAuditoriaEmail" />
-  </wsdl:message>
-  <wsdl:message name="grabarDetalleAuditoriaEmailSoapOut">
-    <wsdl:part name="parameters" element="tns:grabarDetalleAuditoriaEmailResponse" />
-  </wsdl:message>
   <wsdl:message name="IngresarDatosNotranvdPazySalvoSoapIn">
     <wsdl:part name="parameters" element="tns:IngresarDatosNotranvdPazySalvo" />
   </wsdl:message>
@@ -19255,14 +19199,6 @@
       <wsdl:input message="tns:TraerTodoVistaVisprinpryactBusquedaSoapIn" />
       <wsdl:output message="tns:TraerTodoVistaVisprinpryactBusquedaSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="grabarCabeceraAuditoriaEmail">
-      <wsdl:input message="tns:grabarCabeceraAuditoriaEmailSoapIn" />
-      <wsdl:output message="tns:grabarCabeceraAuditoriaEmailSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="grabarDetalleAuditoriaEmail">
-      <wsdl:input message="tns:grabarDetalleAuditoriaEmailSoapIn" />
-      <wsdl:output message="tns:grabarDetalleAuditoriaEmailSoapOut" />
-    </wsdl:operation>
     <wsdl:operation name="IngresarDatosNotranvdPazySalvo">
       <wsdl:input message="tns:IngresarDatosNotranvdPazySalvoSoapIn" />
       <wsdl:output message="tns:IngresarDatosNotranvdPazySalvoSoapOut" />
@@ -22094,24 +22030,6 @@
     </wsdl:operation>
     <wsdl:operation name="TraerTodoVistaVisprinpryactBusqueda">
       <soap:operation soapAction="http://tempuri.org/TraerTodoVistaVisprinpryactBusqueda" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="grabarCabeceraAuditoriaEmail">
-      <soap:operation soapAction="http://tempuri.org/grabarCabeceraAuditoriaEmail" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="grabarDetalleAuditoriaEmail">
-      <soap:operation soapAction="http://tempuri.org/grabarDetalleAuditoriaEmail" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -28145,24 +28063,6 @@
     </wsdl:operation>
     <wsdl:operation name="TraerTodoVistaVisprinpryactBusqueda">
       <soap12:operation soapAction="http://tempuri.org/TraerTodoVistaVisprinpryactBusqueda" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="grabarCabeceraAuditoriaEmail">
-      <soap12:operation soapAction="http://tempuri.org/grabarCabeceraAuditoriaEmail" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="grabarDetalleAuditoriaEmail">
-      <soap12:operation soapAction="http://tempuri.org/grabarDetalleAuditoriaEmail" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

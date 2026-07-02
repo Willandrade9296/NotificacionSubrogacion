@@ -13,7 +13,7 @@
 // 
 #pragma warning disable 1591
 
-namespace NotificacionFinContrato.Reporte {
+namespace NotificacionSubrogacion.Reporte {
     using System.Diagnostics;
     using System;
     using System.Xml.Serialization;
@@ -24,7 +24,7 @@ namespace NotificacionFinContrato.Reporte {
     
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Web.Services.WebServiceBindingAttribute(Name="ServicioNominaReporteSoap", Namespace="http://tempuri.org/")]
@@ -44,7 +44,7 @@ namespace NotificacionFinContrato.Reporte {
         
         /// <remarks/>
         public ServicioNominaReporte() {
-            this.Url = global::NotificacionFinContrato.Properties.Settings.Default.NotificacionFinContrato_Reporte_ServicioNominaReporte;
+            this.Url = global::NotificacionSubrogacion.Properties.Settings.Default.NotificacionSubrogacion_Reporte_ServicioNominaReporte;
             if ((this.IsLocalFileSystemWebService(this.Url) == true)) {
                 this.UseDefaultCredentials = true;
                 this.useDefaultCredentialsSetExplicitly = false;
@@ -274,11 +274,11 @@ namespace NotificacionFinContrato.Reporte {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
     public delegate void TraerTodoNombreReporteCompletedEventHandler(object sender, TraerTodoNombreReporteCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TraerTodoNombreReporteCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -300,11 +300,11 @@ namespace NotificacionFinContrato.Reporte {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
     public delegate void TraerTodoNombreReporteLisCompletedEventHandler(object sender, TraerTodoNombreReporteLisCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TraerTodoNombreReporteLisCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -326,11 +326,11 @@ namespace NotificacionFinContrato.Reporte {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
     public delegate void TraerTodoParametroReporteLisCompletedEventHandler(object sender, TraerTodoParametroReporteLisCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TraerTodoParametroReporteLisCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -352,11 +352,11 @@ namespace NotificacionFinContrato.Reporte {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
     public delegate void TraerTodoQueryReporteLisCompletedEventHandler(object sender, TraerTodoQueryReporteLisCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TraerTodoQueryReporteLisCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -378,11 +378,11 @@ namespace NotificacionFinContrato.Reporte {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
     public delegate void TraerDatosProcesosreporteCompletedEventHandler(object sender, TraerDatosProcesosreporteCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class TraerDatosProcesosreporteCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {

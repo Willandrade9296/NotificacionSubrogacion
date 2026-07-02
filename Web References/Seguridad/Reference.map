@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <DiscoveryClientResultsFile xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Results>
-    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?wsdl" filename="ServicioMantenimientoSeguridad.wsdl" />
     <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=DatosAreaDTS" filename="DatosAreaDTS.xsd" />
     <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=UsuariosRRHHDST" filename="UsuariosRRHHDST.xsd" />
     <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=DatosDepartamentoDTS" filename="DatosDepartamentoDTS.xsd" />
@@ -11,10 +10,11 @@
     <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=EstablecimientosDTS" filename="EstablecimientosDTS.xsd" />
     <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=NominasDST" filename="NominasDST.xsd" />
     <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=OpcionesDST" filename="OpcionesDST.xsd" />
-    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=EtiquetasDST" filename="EtiquetasDST.xsd" />
-    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=ProfesionesDTS" filename="ProfesionesDTS.xsd" />
     <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=DatosRegionDTS" filename="DatosRegionDTS.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?wsdl" filename="ServicioMantenimientoSeguridad.wsdl" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=ProfesionesDTS" filename="ProfesionesDTS.xsd" />
     <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=GruposDST" filename="GruposDST.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=EtiquetasDST" filename="EtiquetasDST.xsd" />
     <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://localhost/DLServicioConfNomina/Seguridad/ServicioMantenimientoSeguridad.asmx?schema=DatosOficinaDTS" filename="DatosOficinaDTS.xsd" />
   </Results>
 </DiscoveryClientResultsFile>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -6,12 +6,28 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{D9B4CA9E-DB59-4572-A025-5A42F5DB392D}</ProjectGuid>
     <OutputType>Exe</OutputType>
-    <RootNamespace>NotificacionFinContrato</RootNamespace>
-    <AssemblyName>NotificacionFinContrato</AssemblyName>
+    <RootNamespace>NotificacionSubrogacion</RootNamespace>
+    <AssemblyName>NotificacionSubrogacion</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>C:\PrecompiledWeb\NotificacionSubrogacion\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>4</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -30,13 +46,29 @@
     <OutputPath>bin\Release\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
+    <WarningLevel>5</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>NotificacionSubrogacion.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>71DF48B1523390968643D84DBDA39E6E6B522C3A</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>NotificacionSubrogacion_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>true</SignManifests>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -85,63 +117,63 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Web References\Reporte\ServicioNominaReporte.wsdl" />
-    <None Include="Web References\Seguridad\DatosAreaDTS.datasource">
-      <DependentUpon>Reference.map</DependentUpon>
-    </None>
     <None Include="Web References\Seguridad\DatosAreaDTS.xsd" />
-    <None Include="Web References\Seguridad\DatosDepartamentoDTS.datasource">
+    <None Include="Web References\Seguridad\DatosAreaDTS1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\Seguridad\DatosDepartamentoDTS.xsd" />
-    <None Include="Web References\Seguridad\DatosOficinaDTS.datasource">
+    <None Include="Web References\Seguridad\DatosDepartamentoDTS1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\Seguridad\DatosOficinaDTS.xsd" />
-    <None Include="Web References\Seguridad\DatosRegionDTS.datasource">
+    <None Include="Web References\Seguridad\DatosOficinaDTS1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\Seguridad\DatosRegionDTS.xsd" />
-    <None Include="Web References\Seguridad\EstablecimientosDTS.datasource">
+    <None Include="Web References\Seguridad\DatosRegionDTS1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\Seguridad\EstablecimientosDTS.xsd" />
-    <None Include="Web References\Seguridad\EtiquetasDST.datasource">
+    <None Include="Web References\Seguridad\EstablecimientosDTS1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\Seguridad\EtiquetasDST.xsd" />
-    <None Include="Web References\Seguridad\GruposDST.datasource">
+    <None Include="Web References\Seguridad\EtiquetasDST1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\Seguridad\GruposDST.xsd" />
-    <None Include="Web References\Seguridad\MenusDST.datasource">
+    <None Include="Web References\Seguridad\GruposDST1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\Seguridad\MenusDST.xsd" />
-    <None Include="Web References\Seguridad\ModulosDST.datasource">
+    <None Include="Web References\Seguridad\MenusDST1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\Seguridad\ModulosDST.xsd" />
-    <None Include="Web References\Seguridad\NominasDST.datasource">
+    <None Include="Web References\Seguridad\ModulosDST1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\Seguridad\NominasDST.xsd" />
-    <None Include="Web References\Seguridad\OpcionesDST.datasource">
+    <None Include="Web References\Seguridad\NominasDST1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\Seguridad\OpcionesDST.xsd" />
-    <None Include="Web References\Seguridad\ProfesionesDTS.datasource">
+    <None Include="Web References\Seguridad\OpcionesDST1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\Seguridad\ProfesionesDTS.xsd" />
+    <None Include="Web References\Seguridad\ProfesionesDTS1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
     <None Include="Web References\Seguridad\Reference.map">
       <Generator>MSDiscoCodeGenerator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Web References\Seguridad\ServicioMantenimientoSeguridad.wsdl" />
-    <None Include="Web References\Seguridad\UsuariosRRHHDST.datasource">
+    <None Include="Web References\Seguridad\UsuariosRRHHDST.xsd" />
+    <None Include="Web References\Seguridad\UsuariosRRHHDST1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
-    <None Include="Web References\Seguridad\UsuariosRRHHDST.xsd" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
@@ -159,7 +191,7 @@
       <CachedDynamicPropName>
       </CachedDynamicPropName>
       <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
-      <CachedSettingsPropName>NotificacionFinContrato_Seguridad_ServicioMantenimientoSeguridad</CachedSettingsPropName>
+      <CachedSettingsPropName>NotificacionSubrogacion_Seguridad_ServicioMantenimientoSeguridad</CachedSettingsPropName>
     </WebReferenceUrl>
     <WebReferenceUrl Include="http://localhost/DLServicioControlTiempos/RptNomina/ServicioNominaReporte.asmx">
       <UrlBehavior>Dynamic</UrlBehavior>
@@ -170,7 +202,7 @@
       <CachedDynamicPropName>
       </CachedDynamicPropName>
       <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
-      <CachedSettingsPropName>NotificacionFinContrato_Reporte_ServicioNominaReporte</CachedSettingsPropName>
+      <CachedSettingsPropName>NotificacionSubrogacion_Reporte_ServicioNominaReporte</CachedSettingsPropName>
     </WebReferenceUrl>
     <WebReferenceUrl Include="http://localhost/DLServicioNomina/Nomina/ServicioNominaMantenimiento.asmx">
       <UrlBehavior>Dynamic</UrlBehavior>
@@ -181,7 +213,7 @@
       <CachedDynamicPropName>
       </CachedDynamicPropName>
       <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
-      <CachedSettingsPropName>NotificacionFinContrato_Nomina_ServicioNominaMantenimiento</CachedSettingsPropName>
+      <CachedSettingsPropName>NotificacionSubrogacion_Nomina_ServicioNominaMantenimiento</CachedSettingsPropName>
     </WebReferenceUrl>
   </ItemGroup>
   <ItemGroup>
@@ -192,6 +224,18 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Web References\Reporte\ServicioNominaReporte.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.8">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.8 %28x86 y x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

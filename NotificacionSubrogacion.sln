@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36310.24 d17.14
+VisualStudioVersion = 17.14.36310.24
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NotificacionFinContrato", "NotificacionFinContrato.csproj", "{D9B4CA9E-DB59-4572-A025-5A42F5DB392D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NotificacionSubrogacion", "NotificacionSubrogacion.csproj", "{D9B4CA9E-DB59-4572-A025-5A42F5DB392D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
